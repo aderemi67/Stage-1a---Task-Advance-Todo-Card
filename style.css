@@ -1,0 +1,247 @@
+/* Reset (Prevent overflow issues) */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 16px;
+}
+
+/* Card */
+.todo-card {
+    width: 100%;
+    max-width: 480px; /* within 420 - 500px range */
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Checkbox */
+.todo-header {
+   display: flex;
+   color: gray;
+   align-items: center;
+   gap: 8px;
+}
+
+/* Title */
+.todo-title-1 {
+    text-align: center;
+    font-size: 18px;
+    margin: 0;
+}
+
+/* Description */
+.description {
+    max-height: none;
+    overflow: hidden;
+    transition: 0.3s;
+    margin: 0;
+    color: #555;
+    line-height: 1.4; 
+}
+
+.description.collapsed {
+    overflow: hidden;
+    max-height: 40px;
+}
+
+
+/* Priority */
+.priority {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background-color: #e53935;
+    color: #fff;
+    font-size: 12px;
+}
+
+.priority-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.priority-indicator.low {
+    background: green;
+}
+
+.priority-indicator.medium {
+    background: orange;
+}
+
+.priority-indicator.high {
+    background: red;
+}
+
+/* Status */
+.status {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background-color: #fb8c00;
+    color: #fff;
+    font-size: 12px;
+}
+.priority,
+.status {
+    display: inline-block;
+}
+
+/* Time */
+time {
+    font-size: 13px;
+    color: #666;
+}
+
+.overdue {
+    color: red;
+    font-weight: bold;
+}
+.hidden {
+    display: none;
+}
+
+
+/* Tags */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+.tags li {
+    background: #eee;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Action Buttons */
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #ddd;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+    font-weight: 500;
+}
+
+button:hover {
+    background: #d5d5d5;
+}
+
+/* Accessibility: focus state */
+button:focus,
+input:focus {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+}
+
+/* Tablet & Desktop */
+@media (min-width: 600px) {
+body {
+    padding: 40px;
+}
+
+.todo-card {
+    padding: 20px;
+    gap: 14px;
+}
+.todo-title-1 {
+    font-size: 20px;
+}
+}
+
+/* Hiding the Edit Form */
+.hidden-form {
+    display: none !important;
+}
+
+.edit-form {
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    background: #fafafa;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Inputs + textarea + select */
+.edit-form input,
+.edit-forrm textarea,
+.edit-form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* Textarea resize */
+.edit-form textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+
+/*Textarea container */
+.edit-form button {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* Save Button */
+#saveBtn {
+    background: #4caf50;
+    color: white;
+}
+
+/*Cancel button */
+#cancelBtn {
+    background: #f44336;
+    color: white;
+}
+
+/*Hover effects */
+#saveBtn:hover {
+    background: #43a047;
+}
+
+#cancelBtn:hover {
+    background: #e53935;
+}
+
+
+
+
+
+
+
+
+
